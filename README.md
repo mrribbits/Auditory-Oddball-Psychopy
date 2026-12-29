@@ -78,6 +78,31 @@ Timestamp columns are suffixed by clock provenance:
 - **`_vp`** — VPIXX DATAPixx3 hardware clock (MEG alignment reference)
 - **`_vp_est`** — Estimated VPIXX-clock time for events VPIXX didn't directly detect (keyboard presses). Accurate to within ~one video frame; use the button box's TTL wiring into the MEG trigger channel as the definitive response reference.
 
+## Compare the Coder and Builder tones
+
+Run `python tools/compare_tones.py` from the repository root to check the
+tone settings before combining results. The script reads numeric assignments
+in the Coder file and the Builder `toneSetup` component. It uses only the
+Python standard library, without starting either experiment or reading participant files.
+
+The standard and deviant tones are 1000 and 1200 Hz in both versions and
+last 400 ms. The cosine ramps differ. Coder uses 50 ms at each end and
+Builder uses 10 ms. Record which version and settings you used.
+
+To archive the four tone descriptions in one [SSTIM](https://w3id.org/sstim)
+file, use Python 3.10+ and a unique base URL you control.
+
+```sh
+python -m pip install sstim==0.5.1
+python tools/compare_tones.py --sstim tones.ttl --base https://example.org/studies/oddball/
+```
+
+The optional export validates against the pinned Core profile before creating
+the file. It downloads validation rules on first use. Frequency and duration
+are numeric fields. The description includes the ramp, sample rate and digital
+amplitude. Use the experiment logs and independent measurements for timing and
+sound level.
+
 ## Technical details
 
 The module docstring at the top of `oddball_active_cued_ft_VPIXXaudio_KBDinput.py` covers everything not in this README: audio scheduling and vsync locking, trigger scheme, trigger vs. perceived-stimulus timing corrections, keyboard input caveats, response scoring rules, and block structure. Read there for extending or debugging the script.

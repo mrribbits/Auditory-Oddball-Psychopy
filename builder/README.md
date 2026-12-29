@@ -1,6 +1,6 @@
 # OPM-MEG Active Oddball — Builder version
 
-PsychoPy **Builder** implementation of the FieldTrip cued auditory oddball paradigm for the Scully OPM-MEG facility. Functionally identical to the [Coder version](../oddball_active_cued_ft_VPIXXaudio_KBDinput.py); this version is set up for users who prefer the Builder GUI.
+PsychoPy **Builder** implementation of the FieldTrip cued auditory oddball paradigm for the Scully OPM-MEG facility. This version follows the [Coder paradigm](../oddball_active_cued_ft_VPIXXaudio_KBDinput.py) for users who prefer the Builder GUI. The default tone ramps differ between versions. See [Compare the Coder and Builder tones](../README.md#compare-the-coder-and-builder-tones).
 
 Based on the [FieldTrip cued oddball paradigm](https://www.fieldtriptoolbox.org/workshop/natmeg2014/meg_audodd/).
 
